@@ -30,7 +30,7 @@ community contributions.
 ### 1. Arquitetura do boot
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Ligação (boot frio)"] --> B["BIOS: Boot Option #1 = UEFI USB DISK 2.0"]
     B --> C["Wrapper BOOTX64.EFI (USB)"]
     C --> W["Espera de 5 s (Esc cancela) + checagem de cold state"]
@@ -65,7 +65,7 @@ e os 5 assets para um stick **MBR + partição primária ativa FAT32**.
 ### 3. Engenharia de teste
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph L0["Camada 0 — build e integridade"]
         A0["test-profile.ps1<br/>22 jobs de host (mock/replay, sem GPU)"] --> A1["test-results.json<br/>AllPassed=true + TreeSha256"]
         A1 --> A2["build-usb.ps1<br/>valida hash da árvore; compila wrapper + filho"]
